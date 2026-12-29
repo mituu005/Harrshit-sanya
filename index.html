@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="color-scheme" content="only light">
+<style>:root,html,body{color-scheme:only light}</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#e6dcd2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Harshit &amp; Sanya &mdash; Wedding Invitation</title>
+
+  <!-- The date stays out of every meta line — it is the scratch card's
+       payoff, and a share preview must not give it away. -->
+  <meta name="description" content="Harshit &amp; Sanya invite you to celebrate their wedding." />
+
+  <!-- og:image is absolute for WhatsApp / iMessage / social scrapers -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Harshit &amp; Sanya" />
+  <meta property="og:title" content="Harshit &amp; Sanya — Wedding Invitation" />
+  <meta property="og:description" content="Harshit &amp; Sanya invite you to celebrate their wedding." />
+  <meta property="og:image" content="assets/og_share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1920" />
+  <meta property="og:image:alt" content="Harshit and Sanya — wedding invitation" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Harshit &amp; Sanya — Wedding Invitation" />
+  <meta name="twitter:description" content="Netaji Subhash Marg, Near Vista Vilas, Block H, Block D, Greenwood City, Sector 46, Gurugram, Haryana 122003" />
+  <meta name="twitter:image" content="assets/og_share.jpg" />
+
+  <!-- Fonts:
+       Anastasia Script   = the couple's two names ONLY (self-hosted)
+       Great Vibes        = "Save the date" & script titles
+       Bodoni Moda        = the struck date on the scratch card
+       Cinzel             = display caps (eyebrows, the CTA)
+       Cormorant Garamond = body, lineage, the request lines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/intro/intro_hs.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/hero_bg.webp?v=2" />
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/font/anastasia_script.woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=48" />
+</head>
+<body>
+
+<div id="device-frame">
+
+  <!-- ============================================================
+       Section 1: Intro (tap-to-open SK wax-sealed envelope)
+       ============================================================ -->
+  <div class="intro-screen" id="introScreen" role="button" tabindex="0" aria-label="Wedding invitation — tap to open">
+    <img
+      id="introPoster"
+      class="intro-video"
+      src="assets/intro/intro_hs.jpg"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    />
+
+    <button id="beginButton" class="begin-button" type="button" tabindex="0">
+      <span class="begin-main">Tap to open</span>
+    </button>
+  </div>
+  <div class="blush-veil" id="blushVeil" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       Section 2: Hero (the garden courtyard)
+       ============================================================ -->
+  <section class="hero-screen" id="hero" aria-label="Harshit and Sanya">
+    <div class="hero-film" aria-hidden="true">
+      <video
+        class="hero-bg"
+        id="heroBg"
+        src="assets/hero/hero_bg.mp4?v=2"
+        poster="assets/hero/hero_bg.webp?v=2"
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+      ></video>
+    </div>
+
+    <img class="hero-bough hero-bough--left" src="assets/hero/hanging_left.webp" alt="" aria-hidden="true" draggable="false" />
+    <img class="hero-bough hero-bough--right" src="assets/hero/hanging_right.webp" alt="" aria-hidden="true" draggable="false" />
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">The wedding of</p>
+      <h1 class="hero-names">
+        <span class="hn-line hn-line--groom">Harshit</span>
+        <span class="hn-amp" aria-hidden="true">&amp;</span>
+        <span class="hn-line hn-line--bride">Sanya</span>
+      </h1>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-label">Scroll</span>
+      <span class="scroll-arrows"><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 3: Scratch the date
+       ============================================================ -->
+  <section class="scratch-section" id="scratchSection" aria-label="Scratch to reveal the wedding date">
+    <div class="scratch-bg" aria-hidden="true"></div>
+    <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
+
+    <div class="scratch-stage" id="scratchStage">
+      <header class="scratch-heading">
+        <p class="sh-eyebrow">Save the date</p>
+        <div class="sh-ornament" aria-hidden="true">
+          <span class="sh-rule"></span><span class="sh-diamond"></span><span class="sh-rule"></span>
+        </div>
+      </header>
+
+      <img class="scratch-frame-img" src="assets/scratch/scratch_frame.webp" alt="" aria-hidden="true" draggable="false" />
+
+      <div class="scratch-aperture" id="scratchAperture">
+        <div class="scratch-reveal" id="scratchReveal" aria-live="polite">
+          <p class="sd-weekday" aria-hidden="true">Tuesday</p>
+          <p class="sd-date" aria-hidden="true">16<sup>th</sup> February</p>
+          <p class="sd-year" aria-hidden="true">2027</p>
+          <span class="sd-sr">Tuesday, 16th February 2027</span>
+        </div>
+
+        <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch here to reveal the wedding date"></canvas>
+        <canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas>
+        <div class="scratch-glint" aria-hidden="true"></div>
+        <p class="scratch-hint" id="scratchHint" aria-hidden="true">Gently scratch here</p>
+        <div class="scratch-glow" id="scratchGlow" aria-hidden="true"></div>
+      </div>
+
+      <div class="scratch-after">
+        <p class="sh-cta">Scratch to reveal the date</p>
+        <button class="date-cta" id="dateCta" type="button" aria-label="Open the invitation">
+          <span class="dc-plate" aria-hidden="true"></span>
+          <span class="dc-inner">
+            <span class="dc-ornament" aria-hidden="true"></span>
+            <span class="dc-label">Open the Invitation</span>
+            <span class="dc-ornament" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 4: The Formal Invitation
+       ============================================================ -->
+  <section class="invite-screen" id="invite" aria-label="Wedding invitation">
+    <div class="inv-card">
+      <img class="inv-card__paper" src="assets/invite/invite_card.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+
+      <div class="invite-content">
+        <img class="inv-mark" src="assets/invite/lord_Ganesha.webp" alt="Lord Ganesha" width="1254" height="1254" />
+
+        <p class="inv-sacred">||&nbsp;OM SHREE GANESHAYA NAMAH&nbsp;||</p>
+
+        <p class="inv-blessing-head">We Cordially Invite You</p>
+
+        <p class="inv-request" data-split="words">Together with our beloved families,<br>we request the honour of your gracious<br>presence to celebrate the wedding of</p>
+
+        <h2 class="inv-name inv-name--groom">Harshit Upadhyay</h2>
+        <p class="inv-parents inv-parents--groom"><span class="inv-relation">Son of</span><br>Hemlata &amp; Sanjay Upadhyay</p>
+
+        <p class="inv-amp" aria-hidden="true">With</p>
+
+        <h2 class="inv-name inv-name--bride">Sanya Garg</h2>
+        <p class="inv-parents inv-parents--bride"><span class="inv-relation">Daughter of</span><br>Seema &amp; Gagan Garg</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 5: The celebrations
+       1. Haldi and Bhat         15th Feb 2027, Monday    · Haldi 12 PM, Bhat 5 PM
+       2. Mehendi and Sangeet    15th Feb 2027, Monday    · 7 PM
+       3. Baarat                 16th Feb 2027, Tuesday   · 7 AM (Departure to Barnala)
+       4. Reception              17th Feb 2027, Wednesday
+       ============================================================ -->
+  <section class="events" id="events" aria-label="The celebrations">
+
+    <article class="ev-card ev-card--open" id="ev-mehendi" style="--ev-from: 251, 222, 208;" aria-label="Haldi and Bhat">
+      <div class="ev-film" aria-hidden="true">
+        <img class="ev-bg" src="assets/event/scene_haldi.jpg?v=2" alt="" loading="lazy" decoding="async" />
+        <canvas class="ev-fx" data-fx="haldi" aria-hidden="true"></canvas>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Haldi<br>and Bhat</h3>
+        <p class="ev-date" data-split="chars">Monday, 15<sup>th</sup> February 2027</p>
+      </div>
+      <div class="ev-foot">
+        <p class="ev-time" data-split="chars">Haldi at 12 PM</p>
+        <p class="ev-time" data-split="chars">Bhat at 5 PM</p>
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Netaji Subhash Marg</p>
+        <p class="ev-addr">Near Vista Vilas, Block H, Block D, Greenwood City, Sector 46, Gurugram, Haryana 122003</p>
+        <a class="ev-map" href="https://share.google/bEeH05y45ZA2A8XA2" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--open ev-card--night" id="ev-dandiya" style="--ev-from: 240, 190, 96;" aria-label="Mehendi and Sangeet">
+      <div class="ev-film" aria-hidden="true">
+        <img class="ev-bg" src="assets/event/garba.webp" alt="" loading="lazy" decoding="async" />
+        <canvas class="ev-fx" data-fx="disco" aria-hidden="true"></canvas>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Mehendi<br>and Sangeet</h3>
+        <p class="ev-date" data-split="chars">Monday, 15<sup>th</sup> February 2027</p>
+      </div>
+      <div class="ev-foot">
+        <p class="ev-time" data-split="chars">7 PM onwards</p>
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Netaji Subhash Marg</p>
+        <p class="ev-addr">Near Vista Vilas, Block H, Block D, Greenwood City, Sector 46, Gurugram, Haryana 122003</p>
+        <a class="ev-map" href="https://share.google/bEeH05y45ZA2A8XA2" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--open" id="ev-baarat" style="--ev-from: 16, 9, 29;" aria-label="Baarat">
+      <div class="ev-film" aria-hidden="true">
+        <img class="ev-bg" src="assets/event/scene_baarat.jpg?v=4" alt="" loading="lazy" decoding="async" />
+        <canvas class="ev-fx" data-fx="petals" aria-hidden="true"></canvas>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Baarat</h3>
+        <p class="ev-date" data-split="chars">Tuesday, 16<sup>th</sup> February 2027</p>
+      </div>
+      <div class="ev-foot">
+        <p class="ev-time" data-split="chars">7 AM</p>
+        <p class="ev-time-note">Departure of Barat at 7 AM to Barnala</p>
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Netaji Subhash Marg</p>
+        <p class="ev-addr">Near Vista Vilas, Block H, Block D, Greenwood City, Sector 46, Gurugram, Haryana 122003</p>
+        <a class="ev-map" href="https://share.google/QetiEYTY5vMORrHRF" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--open ev-card--night" id="ev-phere" style="--ev-from: 82, 18, 34;" aria-label="Reception">
+      <div class="ev-film" aria-hidden="true">
+        <img class="ev-bg" src="assets/event/scene_sangeet.jpg?v=2" alt="" loading="lazy" decoding="async" />
+        <canvas class="ev-fx" data-fx="disco" aria-hidden="true"></canvas>
+      </div>
+      <div class="ev-shade" aria-hidden="true"></div>
+      <div class="ev-top">
+        <h3 class="ev-name">Reception</h3>
+        <p class="ev-date" data-split="chars">Wednesday, 17<sup>th</sup> February 2027</p>
+      </div>
+      <div class="ev-foot">
+        <span class="ev-foot-rule" aria-hidden="true"></span>
+        <p class="ev-venue">Netaji Subhash Marg</p>
+        <p class="ev-addr">Near Vista Vilas, Block H, Block D, Greenwood City, Sector 46, Gurugram, Haryana 122003</p>
+        <a class="ev-map" href="https://share.google/bEeH05y45ZA2A8XA2" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </article>
+
+  </section>
+
+
+  <!-- ============================================================
+       Section 6: The countdown
+       ============================================================ -->
+  <section class="cd-screen" id="countdown" aria-label="Countdown to the wedding">
+    <div class="cd-film" aria-hidden="true">
+      <video class="cd-bg" id="cdFilm" data-src="assets/maps_and_countdown/bg_maps.mp4" poster="assets/maps_and_countdown/bg_maps.webp" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    </div>
+
+    <div class="cd-content">
+      <div class="cd-main">
+      <h2 class="cd-head">Countdown to Forever</h2>
+
+      <div class="cd-garland" id="countdownClock" role="timer" aria-live="off">
+        <img class="cd-garland__art" src="assets/maps_and_countdown/countdown_garland.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <img class="cd-dove cd-dove--l" src="assets/maps_and_countdown/countdown_dove_l.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <img class="cd-dove cd-dove--r" src="assets/maps_and_countdown/countdown_dove_r.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" />
+        <div class="cd-cell cd-cell--1"><span class="cd-num" data-unit="d">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-cell cd-cell--2"><span class="cd-num" data-unit="h">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-cell cd-cell--3"><span class="cd-num" data-unit="m">00</span><span class="cd-lbl">Minutes</span></div>
+        <div class="cd-cell cd-cell--4"><span class="cd-num" data-unit="s">00</span><span class="cd-lbl">Seconds</span></div>
+      </div>
+      <p class="cd-done" id="countdownDone" hidden>The celebrations have begun</p>
+
+      <a class="cd-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Harshit%20%26%20Sanya%20%E2%80%94%20Wedding&amp;dates=20270216T013000Z%2F20270216T113000Z&amp;ctz=Asia%2FKolkata&amp;details=Wedding%20celebrations%20of%20Harshit%20%26%20Sanya.&amp;location=Netaji%20Subhash%20Marg%2C%20Near%20Vista%20Vilas%2C%20Block%20H%2C%20Block%20D%2C%20Greenwood%20City%2C%20Sector%2046%2C%20Gurugram%2C%20Haryana%20122003" target="_blank" rel="noopener">
+        <span class="cd-cal__label">Add to Google Calendar</span>
+      </a>
+
+      <!-- the sign-off: the couple, and the day -->
+      <div class="cp-sign">
+        <p class="cp-couple" aria-label="Harshit and Sanya"><span class="cp-couple__n cp-couple__n--groom">Harshit</span><span class="cp-couple__amp" aria-hidden="true">&amp;</span><span class="cp-couple__n cp-couple__n--bride">Sanya</span></p>
+        <p class="cp-sign-date"><span class="cp-sign-rule" aria-hidden="true"></span><span>16<sup>th</sup> February 2027</span><span class="cp-sign-rule" aria-hidden="true"></span></p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="site-credit">
+        With Love &middot; <span class="site-brand">Harshit &amp; Sanya</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       Music + Navigation controls
+       ============================================================ -->
+  <audio id="bgMusic" src="assets/music/music.m4a" loop preload="auto" aria-hidden="true"></audio>
+
+  <div class="site-controls" id="siteControls">
+    <button class="ctl-btn ctl-music" id="musicBtn" type="button" aria-label="Pause music" aria-pressed="true">
+      <img src="assets/music/music_icon_web.webp" alt="" width="189" height="200" draggable="false" />
+      <span class="ctl-notes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="ctl-btn ctl-nav" id="navBtn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="navMenu">
+      <img src="assets/music/navigation_button_web.webp" alt="" width="240" height="240" draggable="false" />
+    </button>
+  </div>
+
+  <nav class="nav-menu" id="navMenu" aria-label="Sections" aria-hidden="true">
+    <div class="nav-scrim" data-nav-close></div>
+    <div class="nav-sheet">
+      <button class="nav-close" type="button" aria-label="Close the menu" data-nav-close><i></i><i></i></button>
+      <p class="nav-eyebrow">Harshit &amp; Sanya</p>
+      <ul class="nav-list">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#scratchSection">Save the Date</a></li>
+        <li class="nav-locked"><a href="#invite">The Invitation</a></li>
+      </ul>
+      <p class="nav-head nav-locked">The Celebrations</p>
+      <ul class="nav-list nav-list--events nav-locked">
+        <li><a href="#ev-mehendi"><span class="nav-day">15<sup>th</sup></span><span class="nav-ev">Haldi &amp; Bhat</span></a></li>
+        <li><a href="#ev-dandiya"><span class="nav-day">15<sup>th</sup></span><span class="nav-ev">Mehendi &amp; Sangeet</span></a></li>
+        <li><a href="#ev-baarat"><span class="nav-day">16<sup>th</sup></span><span class="nav-ev">Baarat</span></a></li>
+        <li><a href="#ev-phere"><span class="nav-day">17<sup>th</sup></span><span class="nav-ev">Reception</span></a></li>
+      </ul>
+      <ul class="nav-list nav-list--close nav-locked">
+        <li><a href="#countdown">The Countdown</a></li>
+      </ul>
+      <p class="nav-sealed-note">Scratch the date to open the rest</p>
+    </div>
+  </nav>
+
+</div><!-- /device-frame -->
+
+<script src="script.js?v=48" defer></script>
+</body>
+</html>
