@@ -1353,116 +1353,8 @@ body.is-sealed .invite-screen { display: none; }
 .events {
   position: relative;
   container-type: inline-size;
-  overflow: hidden;
   --ev-wine: #3a0b19;
   background: var(--ev-wine);
-}
-.ev-track {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
-  cursor: grab;
-}
-.ev-track.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-  user-select: none;
-}
-.ev-track::-webkit-scrollbar {
-  display: none;
-}
-
-.ev-slide-btn {
-  position: absolute;
-  top: min(48svh, 88cqw);
-  transform: translateY(-50%);
-  z-index: 6;
-  width: 9.5cqw;
-  height: 9.5cqw;
-  border-radius: 50%;
-  border: 1px solid rgba(231, 207, 156, 0.55);
-  background: rgba(24, 10, 18, 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: #f6e2c8;
-  font-size: 6cqw;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 240ms var(--ease-out), background-color 240ms var(--ease-soft), opacity 240ms var(--ease-soft);
-}
-.ev-slide-btn:hover {
-  background: rgba(76, 15, 31, 0.72);
-  transform: translateY(-50%) scale(1.06);
-}
-.ev-slide-btn[hidden] {
-  display: none;
-}
-.ev-slide-btn--prev { left: 2.8cqw; }
-.ev-slide-btn--next { right: 2.8cqw; }
-
-.ev-pager {
-  position: absolute;
-  left: 50%;
-  bottom: calc(2.4cqw + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  gap: 2.4cqw;
-  padding: 1.4cqw 3.4cqw;
-  border-radius: 999px;
-  border: 1px solid rgba(231, 207, 156, 0.42);
-  background: rgba(20, 8, 16, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  white-space: nowrap;
-}
-.ev-dots {
-  display: flex;
-  align-items: center;
-  gap: 1.5cqw;
-}
-.ev-dot {
-  width: 1.7cqw;
-  height: 1.7cqw;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 240, 222, 0.35);
-  cursor: pointer;
-  transition: width 280ms var(--ease-out), background-color 280ms var(--ease-soft);
-}
-.ev-dot.is-active {
-  width: 4.8cqw;
-  background: var(--gold-light);
-}
-.ev-count {
-  font-family: var(--font-caps);
-  font-size: 2.4cqw;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: #f6e2c8;
-}
-.ev-swipe-hint {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 3cqw;
-  color: rgba(255, 240, 222, 0.84);
-  transition: opacity 400ms var(--ease-soft);
-}
-.ev-swipe-hint.is-hidden {
-  display: none;
 }
 
 #ev-chowki  { --ev-floor: 200, 120, 45;  --ev-deep: 112, 40, 18;    --ev-mid: 142, 60, 26;  --ev-from: 251, 222, 208; }
@@ -1794,28 +1686,8 @@ body.is-sealed .site-footer { display: none; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  flex: 0 0 100%;
-  width: 100%;
-  height: auto;
-  min-height: 100svh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  background: linear-gradient(180deg, rgb(var(--ev-from)) 0%, rgb(var(--ev-deep)) 22%);
-}
-/* cinematic gradient dissolve from the previous section into the active page */
-.ev-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -2px;
-  height: clamp(36px, 6.5svh, 64px);
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg,
-    rgb(251, 222, 208) 0%,
-    rgba(251, 222, 208, 0.48) 38%,
-    rgba(251, 222, 208, 0) 100%);
+  min-height: auto;
+  background: rgb(var(--ev-deep));
 }
 
 .ev-film {
@@ -1825,15 +1697,12 @@ body.is-sealed .site-footer { display: none; }
   width: 100%;
   aspect-ratio: 9 / 16;
   overflow: hidden;
-  will-change: opacity, transform;
 }
 .ev-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
   transform-origin: 50% 42%;
-  will-change: transform;
 }
 .ev-fx {
   position: absolute;
@@ -1989,12 +1858,12 @@ body.is-sealed .site-footer { display: none; }
 .ev-card--open .ev-top { top: calc(175cqw * var(--ev-top-at, 0.14)); }
 #ev-chowki { --ev-top-at: 0.045; }
 #ev-dandiya,
-#ev-sagan  { --ev-top-at: 0.025; }
+#ev-sagan  { --ev-top-at: 0.028; }
 #ev-mehendi,
 #ev-haldi  { --ev-top-at: 0.13; }
-#ev-baarat { --ev-top-at: 0.04; }
+#ev-baarat { --ev-top-at: 0.045; }
 #ev-wedding { --ev-top-at: 0.034; }
-#ev-phere  { --ev-top-at: 0.045; }
+#ev-phere  { --ev-top-at: 0.08; }
 .ev-card--open .ev-name { font-size: 13.4cqw; line-height: 1; }
 .ev-card--open .ev-date { margin-top: 1.4cqw; font-size: 5cqw; }
 .ev-card--open .ev-top::before { top: -10cqw; bottom: -10cqw; }
@@ -2125,18 +1994,18 @@ body.is-sealed .site-footer { display: none; }
   color: #fff6ea;
 }
 .ev-addr {
-  max-width: 76cqw;
+  max-width: 84cqw;
   margin-top: 1cqw;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 3.5cqw;
+  font-size: 3.6cqw;
   line-height: 1.38;
   font-variant-numeric: lining-nums;
   text-wrap: balance;
   color: rgba(255, 240, 222, 0.8);
 }
 .ev-addr--baarat {
-  max-width: 78cqw;
+  max-width: 88cqw;
 }
 .ev-addr strong {
   font-weight: 700;
@@ -2145,39 +2014,20 @@ body.is-sealed .site-footer { display: none; }
   text-shadow: 0 0 10px rgba(255, 228, 182, 0.35);
 }
 .ev-map {
-  position: relative;
-  overflow: hidden;
   display: inline-block;
   margin-top: 2.5cqw;
-  padding: 1.4cqw 2.4cqw;
+  padding: 1.2cqw 1cqw;
   font-family: var(--font-caps);
   font-size: 2.8cqw;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-indent: 0.2em;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--gold-light);
   background:
     linear-gradient(90deg, var(--gold-light), var(--gold-light)) 50% 100% / 100% 1px no-repeat;
   touch-action: manipulation;
-  transition: transform 280ms var(--ease-out), color 280ms var(--ease-soft);
-}
-.ev-map::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -45%;
-  width: 30%;
-  background: linear-gradient(100deg, transparent, rgba(255, 238, 195, 0.36), transparent);
-  transform: skewX(-20deg);
-  pointer-events: none;
-  animation: evMapSheen 5s var(--ease-soft) 1.5s infinite;
-}
-.ev-map:hover {
-  transform: translateY(-1px);
-  color: #fff6e3;
 }
 
 /* Card 1: Mandap Murat — warm terracotta theme */
@@ -2237,7 +2087,7 @@ body.is-sealed .site-footer { display: none; }
 #ev-haldi .ev-foot {
   margin-top: -3cqw;
   padding-top: 2cqw;
-  padding-bottom: calc(14cqw + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4cqw + env(safe-area-inset-bottom, 0px));
   color: var(--wine);
 }
 #ev-mehendi .ev-foot::before,
@@ -2301,7 +2151,7 @@ body.is-sealed .site-footer { display: none; }
 #ev-sagan .ev-foot {
   margin-top: -2cqw;
   padding-top: 2cqw;
-  padding-bottom: calc(14cqw + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4cqw + env(safe-area-inset-bottom, 0px));
 }
 
 /* Cards 4-5: Baarat & Wedding Ceremony — warm ivory sky into deep royal crimson dusk */
@@ -2347,108 +2197,23 @@ body.is-sealed .site-footer { display: none; }
 #ev-phere .ev-foot {
   margin-top: -3cqw;
   padding-top: 2cqw;
-  padding-bottom: calc(14cqw + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4cqw + env(safe-area-inset-bottom, 0px));
 }
+.ev-card .ev-bg { transition: transform 3200ms var(--ease-out); }
 .ev-card.is-in img.ev-bg {
-  animation: evSlowZoomIn 18s var(--ease-out) forwards;
+  transform: none;
+  animation: evBreathe 14s ease-in-out 3.2s infinite alternate;
 }
-#ev-mehendi.is-in img.ev-bg {
-  transform-origin: 50% 38%;
-  animation: evZoomHaldi 18s var(--ease-out) forwards;
-}
-#ev-dandiya.is-in img.ev-bg {
-  transform-origin: 48% 44%;
-  animation: evZoomSangeet 17s var(--ease-out) forwards;
-}
-#ev-baarat.is-in img.ev-bg {
-  transform-origin: 52% 46%;
-  animation: evZoomBaarat 18s var(--ease-out) forwards;
-}
-#ev-phere.is-in img.ev-bg {
-  transform-origin: 50% 42%;
-  animation: evZoomReception 20s var(--ease-out) forwards;
-}
-@keyframes evSlowZoomIn {
+@keyframes evBreathe {
   0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.07) translate3d(0, -0.4%, 0); }
-}
-@keyframes evZoomHaldi {
-  0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.065) translate3d(0, -0.5%, 0); }
-}
-@keyframes evZoomSangeet {
-  0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.075) translate3d(-0.6%, -0.3%, 0); }
-}
-@keyframes evZoomBaarat {
-  0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.075) translate3d(0.5%, -0.5%, 0); }
-}
-@keyframes evZoomReception {
-  0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.08) translate3d(0, -0.3%, 0); }
-}
-@keyframes evMapSheen {
-  0%   { left: -45%; }
-  30%  { left: 135%; }
-  100% { left: 135%; }
-}
-@keyframes evFloatTitle {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-0.7cqw); }
-}
-@keyframes evRuleSpark {
-  0%, 100% { opacity: 0.6; transform: scaleX(0.94); }
-  50%      { opacity: 1; transform: scaleX(1.05); }
-}
-@keyframes evRoyalPulse {
-  0%, 100% { opacity: 0.78; transform: scale(0.985); }
-  50%      { opacity: 1; transform: scale(1.03); }
+  100% { transform: scale(1.035) translate3d(0, -0.5%, 0); }
 }
 
-.ev-card.is-lit .ev-top {
-  animation: evFloatTitle 6.8s ease-in-out infinite;
-}
-.ev-card.is-lit .ev-foot-rule {
-  animation: evRuleSpark 3.8s ease-in-out infinite;
-}
-#ev-baarat.is-lit .ev-foot::before {
-  animation: evRoyalPulse 4.6s ease-in-out infinite;
-}
-
-/* ── smooth function card fade-in & slide-up + text reveal ── */
+/* ── the text animations ── */
 .ev-w { display: inline-block; white-space: nowrap; }
 .ev-c { display: inline-block; }
 
-.events.js-ev .ev-card .ev-film {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition:
-    opacity 1100ms var(--ease-soft),
-    transform 1350ms var(--ease-out);
-}
-.events.js-ev .ev-card .ev-top {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 950ms var(--ease-soft) 150ms,
-    transform 1150ms var(--ease-out) 150ms;
-}
-.events.js-ev .ev-card .ev-foot {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition:
-    opacity 950ms var(--ease-soft) 320ms,
-    transform 1150ms var(--ease-out) 320ms;
-}
-.events.js-ev .ev-card.is-in .ev-film,
-.events.js-ev .ev-card.is-in .ev-top,
-.events.js-ev .ev-card.is-in .ev-foot {
-  opacity: 1;
-  transform: none;
-}
-
-.events.js-ev .ev-card .ev-bg { transform: scale(1); }
+.events.js-ev .ev-card .ev-bg { transform: scale(1.12); }
 .events.js-ev .ev-card .ev-top::before { opacity: 0; }
 .events.js-ev .ev-name {
   -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
@@ -2470,11 +2235,12 @@ body.is-sealed .site-footer { display: none; }
 .events.js-ev .ev-map { opacity: 0; transform: translateY(12px); }
 .events.js-ev .ev-map { background-size: 0 1px; }
 
+.ev-card .ev-bg { transition: transform 3200ms var(--ease-out); }
+.ev-card.is-in .ev-bg { transform: none; }
+
 .ev-card.is-in .ev-top::before { animation: evFade 1200ms var(--ease-soft) 100ms forwards; }
 .ev-card.is-in .ev-kicker { animation: evTrackWide 1300ms var(--ease-out) 450ms forwards; }
-.ev-card.is-in .ev-name { animation: evWrite 2000ms var(--ease-soft) 500ms forwards; }
-#ev-dandiya.is-in .ev-name { animation: evWrite 1750ms var(--ease-out) 450ms forwards; }
-#ev-phere.is-in .ev-name { animation: evWrite 2250ms var(--ease-soft) 550ms forwards; }
+.ev-card.is-in .ev-name { animation: evWrite 2000ms var(--ease-soft) 600ms forwards; }
 .ev-card.is-in .ev-date .ev-c {
   animation: evChar 650ms var(--ease-out) calc(1500ms + var(--ci) * 32ms) forwards;
 }
@@ -3574,15 +3340,7 @@ body.is-sealed .nav-sealed-note { display: block; }
   .hero-screen.is-animated .hero-place { letter-spacing: 0.28em; text-indent: 0.28em; }
   .events.js-ev .ev-shade,
   .events.js-ev .ev-foot::before { transition: none; opacity: 1; transform: none; }
-  .events.js-ev .ev-card .ev-film,
-  .events.js-ev .ev-card .ev-top,
-  .events.js-ev .ev-card .ev-foot { transition: none; opacity: 1; transform: none; }
-  .ev-card.is-in img.ev-bg { animation: none !important; transform: none; }
   .events.js-ev .ev-map { background-size: 100% 1px; }
-  .ev-map::after,
-  .ev-card.is-lit .ev-top,
-  .ev-card.is-lit .ev-foot-rule,
-  #ev-baarat.is-lit .ev-foot::before { animation: none !important; }
   .events.js-ev .ev-name { animation: none !important; -webkit-mask-image: none; mask-image: none; }
   /* the closing pages: set at once; the lamp is shown already lit */
   .js-cl .bl-head, .js-cl .cd-head, .js-cl .cp-couple__n, .js-cl .cp-couple__amp, .js-cl .cp-sign-date, .js-cl .cp-mark,

@@ -1078,111 +1078,12 @@ function initEvents() {
   const root = document.getElementById('events');
   if (!root) return;
 
-  const track = document.getElementById('evTrack');
-  const prevBtn = document.getElementById('evPrev');
-  const nextBtn = document.getElementById('evNext');
-  const dotsWrap = document.getElementById('evDots');
-  const countEl = document.getElementById('evCount');
-  const swipeHint = document.getElementById('evSwipeHint');
-
   const lines = root.querySelectorAll('[data-split="chars"]');
   for (let i = 0; i < lines.length; i++) splitChars(lines[i]);
 
   const stages = Array.prototype.slice.call(root.querySelectorAll('.ev-card'));
   const films = Array.prototype.slice.call(root.querySelectorAll('video.ev-bg[data-src]'));
   const fxCanvases = Array.prototype.slice.call(root.querySelectorAll('canvas.ev-fx[data-fx]'));
-
-  let activeIdx = 0;
-  const dots = [];
-
-  const updatePager = (idx) => {
-    activeIdx = Math.max(0, Math.min(stages.length - 1, idx));
-    if (prevBtn) prevBtn.hidden = activeIdx === 0;
-    if (nextBtn) nextBtn.hidden = activeIdx === stages.length - 1;
-    if (countEl) countEl.textContent = String(activeIdx + 1).padStart(2, '0') + ' / ' + String(stages.length).padStart(2, '0');
-    if (swipeHint && activeIdx > 0) swipeHint.classList.add('is-hidden');
-    dots.forEach((d, i) => {
-      const on = i === activeIdx;
-      d.classList.toggle('is-active', on);
-      d.setAttribute('aria-current', on ? 'true' : 'false');
-    });
-  };
-
-  const slideToIndex = (idx, instant) => {
-    if (!track || !stages.length) return;
-    const clamped = Math.max(0, Math.min(stages.length - 1, idx));
-    const left = clamped * track.clientWidth;
-    track.scrollTo({ left, behavior: (instant || CFG.reducedMotion) ? 'auto' : 'smooth' });
-    updatePager(clamped);
-  };
-
-  window.__slideToEventCard = (el, instant) => {
-    const idx = stages.indexOf(el);
-    if (idx !== -1) slideToIndex(idx, instant);
-  };
-
-  if (dotsWrap && stages.length) {
-    dotsWrap.replaceChildren();
-    stages.forEach((s, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'ev-dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', s.getAttribute('aria-label') || `Function ${i + 1}`);
-      dot.addEventListener('click', () => slideToIndex(i));
-      dotsWrap.appendChild(dot);
-      dots.push(dot);
-    });
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => slideToIndex(activeIdx - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => slideToIndex(activeIdx + 1));
-
-  if (track) {
-    let scrollTimer = 0;
-    track.addEventListener('scroll', () => {
-      if (scrollTimer) window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => {
-        const w = track.clientWidth || 1;
-        updatePager(Math.round(track.scrollLeft / w));
-      }, 60);
-    }, { passive: true });
-
-    /* mouse drag-to-slide support for desktop */
-    let dragDown = false, startX = 0, startLeft = 0, moved = false;
-    track.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      if (e.target.closest('a, button')) return;
-      dragDown = true;
-      moved = false;
-      startX = e.clientX;
-      startLeft = track.scrollLeft;
-      track.classList.add('is-dragging');
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!dragDown) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) moved = true;
-      track.scrollLeft = startLeft - dx;
-    });
-    window.addEventListener('pointerup', () => {
-      if (!dragDown) return;
-      dragDown = false;
-      track.classList.remove('is-dragging');
-      const w = track.clientWidth || 1;
-      const target = moved ? Math.round(track.scrollLeft / w) : activeIdx;
-      slideToIndex(target);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const r = root.getBoundingClientRect();
-      if (r.bottom < 80 || r.top > window.innerHeight - 80) return;
-      e.preventDefault();
-      slideToIndex(activeIdx + (e.key === 'ArrowRight' ? 1 : -1));
-    });
-  }
-
-  updatePager(0);
 
   films.forEach((v) => {
     v.muted = true;
@@ -1204,53 +1105,31 @@ function initEvents() {
   };
   const pause = (v) => { try { v.pause(); } catch (_) {} };
 
-  /* Ambient canvas particle FX (haldi marigold, sangeet disco & bokeh, baarat petals & sparklers, reception champagne bokeh) */
+  /* Ambient canvas particle FX (petals, disco glitters & beams, fire embers) */
   const fxControllers = new Map();
   function setupFx(canvas) {
     const kind = canvas.dataset.fx;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
     let w = 0, h = 0, raf = 0, active = false, t0 = performance.now();
-    const count = kind === 'disco' ? 52 : kind === 'reception' ? 42 : kind === 'petals' ? 32 : 28;
+    const count = kind === 'disco' ? 46 : 24;
     const items = [];
 
     function seedItem(initial) {
       const wMax = w || 400;
       const hMax = h || 700;
       if (kind === 'disco') {
-        const roll = Math.random();
-        const isBokeh = roll < 0.22;
-        const isGlitter = !isBokeh && roll < 0.78;
-        const bokehColors = [[255, 214, 130], [235, 135, 195], [140, 225, 195]];
+        const isGlitter = Math.random() < 0.72;
         return {
           x: Math.random() * wMax,
-          y: initial ? Math.random() * hMax : (isBokeh ? hMax + 24 : -10),
-          vy: isBokeh ? -(0.18 + Math.random() * 0.28) : (isGlitter ? 0.25 + Math.random() * 0.55 : 0.08 + Math.random() * 0.16),
-          vx: (Math.random() - 0.5) * 0.24,
-          r: isBokeh ? 7 + Math.random() * 11 : (isGlitter ? 1.2 + Math.random() * 2.2 : 1.8 + Math.random() * 2.6),
+          y: initial ? Math.random() * hMax : -10,
+          vy: isGlitter ? 0.25 + Math.random() * 0.55 : 0.08 + Math.random() * 0.16,
+          vx: (Math.random() - 0.5) * 0.22,
+          r: isGlitter ? 1.2 + Math.random() * 2.2 : 1.6 + Math.random() * 2.4,
           phase: Math.random() * Math.PI * 2,
           speed: 0.04 + Math.random() * 0.06,
           gold: Math.random() < 0.68,
-          sparkle: !isGlitter && !isBokeh,
-          bokeh: isBokeh,
-          color: bokehColors[Math.floor(Math.random() * bokehColors.length)]
-        };
-      }
-      if (kind === 'reception') {
-        const roll = Math.random();
-        const isBokeh = roll < 0.34;
-        const isStar = !isBokeh && roll < 0.72;
-        return {
-          x: Math.random() * wMax,
-          y: initial ? Math.random() * hMax : (isStar ? Math.random() * hMax * 0.45 : hMax + 24),
-          vy: isStar ? 0 : -(0.22 + Math.random() * 0.42),
-          vx: isStar ? 0 : (Math.random() - 0.5) * 0.22,
-          r: isBokeh ? 8 + Math.random() * 16 : (isStar ? 1.4 + Math.random() * 2.2 : 1.4 + Math.random() * 1.8),
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.025 + Math.random() * 0.045,
-          bokeh: isBokeh,
-          star: isStar,
-          warm: Math.random() < 0.7
+          sparkle: !isGlitter
         };
       }
       if (kind === 'fire') {
@@ -1266,21 +1145,19 @@ function initEvents() {
           star: isStar
         };
       }
-      const isSpark = kind === 'petals' ? Math.random() < 0.28 : Math.random() < 0.24;
       const palette = kind === 'petals'
         ? [[188, 38, 66], [220, 74, 98], [250, 238, 224], [218, 168, 78]]
         : [[242, 160, 34], [248, 196, 62], [234, 126, 28], [255, 240, 200]];
       return {
         x: Math.random() * wMax,
         y: initial ? Math.random() * hMax : -16 - Math.random() * 40,
-        vy: isSpark ? (0.28 + Math.random() * 0.45) : (0.42 + Math.random() * 0.65),
-        vx: (Math.random() - 0.5) * (kind === 'petals' ? 0.55 : 0.35),
-        sway: 0.35 + Math.random() * 0.75,
+        vy: 0.42 + Math.random() * 0.65,
+        vx: (Math.random() - 0.5) * 0.35,
+        sway: 0.35 + Math.random() * 0.65,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.035,
-        size: isSpark ? 2 + Math.random() * 2.4 : 3.5 + Math.random() * 4.5,
-        spark: isSpark,
+        vr: (Math.random() - 0.5) * 0.03,
+        size: 3.5 + Math.random() * 4.5,
         color: palette[Math.floor(Math.random() * palette.length)]
       };
     }
@@ -1313,7 +1190,7 @@ function initEvents() {
           ctx.translate(ox, oy);
           ctx.rotate(angle);
           const grad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
-          grad.addColorStop(0, 'rgba(255, 232, 175, 0.13)');
+          grad.addColorStop(0, 'rgba(255, 232, 175, 0.11)');
           grad.addColorStop(1, 'rgba(255, 232, 175, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -1332,70 +1209,24 @@ function initEvents() {
         p.phase += (p.speed || 0.03);
         if (kind === 'disco') {
           p.y += p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.18;
-          if (p.bokeh ? p.y < -30 : p.y > h + 12) items[i] = seedItem(false);
+          p.x += p.vx + Math.sin(p.phase) * 0.15;
+          if (p.y > h + 12) items[i] = seedItem(false);
           const tw = 0.3 + 0.7 * Math.abs(Math.sin(p.phase));
           ctx.save();
           ctx.translate(p.x, p.y);
-          if (p.bokeh) {
-            const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r);
-            g.addColorStop(0, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${(tw * 0.22).toFixed(2)})`);
-            g.addColorStop(1, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0)`);
-            ctx.fillStyle = g;
+          ctx.fillStyle = p.gold
+            ? `rgba(255, 224, 140, ${(tw * 0.85).toFixed(2)})`
+            : `rgba(240, 244, 255, ${(tw * 0.8).toFixed(2)})`;
+          if (p.sparkle) {
+            const s = p.r * (1.2 + tw * 0.8);
             ctx.beginPath();
-            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = p.gold
-              ? `rgba(255, 224, 140, ${(tw * 0.85).toFixed(2)})`
-              : `rgba(240, 244, 255, ${(tw * 0.8).toFixed(2)})`;
-            if (p.sparkle) {
-              const s = p.r * (1.2 + tw * 0.8);
-              ctx.beginPath();
-              ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
-              ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
-              ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
-              ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
-              ctx.closePath();
-              ctx.fill();
-            } else {
-              ctx.beginPath();
-              ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-          ctx.restore();
-        } else if (kind === 'reception') {
-          if (!p.star) {
-            p.y += p.vy;
-            p.x += p.vx + Math.sin(p.phase) * 0.2;
-            if (p.y < -30) items[i] = seedItem(false);
-          }
-          const tw = 0.25 + 0.75 * Math.abs(Math.sin(p.phase));
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          if (p.bokeh) {
-            const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r);
-            const c = p.warm ? '255, 218, 150' : '255, 242, 220';
-            g.addColorStop(0, `rgba(${c}, ${(tw * 0.24).toFixed(2)})`);
-            g.addColorStop(0.6, `rgba(${c}, ${(tw * 0.08).toFixed(2)})`);
-            g.addColorStop(1, `rgba(${c}, 0)`);
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (p.star) {
-            const s = p.r * (0.9 + tw * 0.9);
-            ctx.fillStyle = `rgba(255, 242, 210, ${(tw * 0.85).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.moveTo(0, -s); ctx.lineTo(s * 0.22, -s * 0.22);
-            ctx.lineTo(s, 0); ctx.lineTo(s * 0.22, s * 0.22);
-            ctx.lineTo(0, s); ctx.lineTo(-s * 0.22, s * 0.22);
-            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.22, -s * 0.22);
+            ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
+            ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
+            ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
+            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
             ctx.closePath();
             ctx.fill();
           } else {
-            ctx.fillStyle = `rgba(255, 226, 162, ${(tw * 0.78).toFixed(2)})`;
             ctx.beginPath();
             ctx.arc(0, 0, p.r, 0, Math.PI * 2);
             ctx.fill();
@@ -1426,23 +1257,10 @@ function initEvents() {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          if (p.spark) {
-            const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.phase * 1.4));
-            const s = p.size * (1 + tw * 0.45);
-            ctx.fillStyle = `rgba(255, 232, 168, ${(tw * 0.85).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
-            ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
-            ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
-            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0.72)`;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0.72)`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
         }
       }
@@ -1482,31 +1300,22 @@ function initEvents() {
   if (CFG.reducedMotion) {
     stages.forEach((s) => s.classList.add('is-in', 'is-lit'));
   } else {
-    const ioRoot = track || null;
     const lighter = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.25) e.target.classList.add('is-lit');
-        else if (!e.isIntersecting || e.intersectionRatio < 0.1) e.target.classList.remove('is-lit');
+        if (e.isIntersecting && e.intersectionRatio >= 0.3) e.target.classList.add('is-lit');
+        else if (!e.isIntersecting) e.target.classList.remove('is-lit');
       });
-    }, { root: ioRoot, threshold: [0, 0.1, 0.25] });
+    }, { threshold: [0, 0.3] });
     stages.forEach((s) => lighter.observe(s));
 
     const revealer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting || e.intersectionRatio < 0.15) return;
+        if (!e.isIntersecting) return;
         e.target.classList.add('is-in');
         revealer.unobserve(e.target);
       });
-    }, { root: ioRoot, threshold: [0.15] });
+    }, { threshold: 0.08 });
     stages.forEach((s) => revealer.observe(s));
-
-    /* reveal the active card as soon as #events enters the vertical viewport */
-    const sectionReveal = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      const cur = stages[activeIdx];
-      if (cur) cur.classList.add('is-in', 'is-lit');
-    }, { threshold: 0.15 });
-    sectionReveal.observe(root);
   }
 
   const loader = new IntersectionObserver((entries) => {
@@ -1533,11 +1342,10 @@ function initEvents() {
       if (e.isIntersecting) ctrl.start();
       else ctrl.stop();
     });
-  }, { root: track || null, threshold: 0.1 });
+  }, { threshold: 0 });
   fxCanvases.forEach((c) => fxObserver.observe(c));
 
   window.addEventListener('resize', () => {
-    if (track) track.scrollTo({ left: activeIdx * (track.clientWidth || 0), behavior: 'auto' });
     fxControllers.forEach((ctrl) => ctrl.resize());
   });
 
@@ -1906,13 +1714,7 @@ function initNav() {
       /* the scroll lock lifts synchronously in setOpen, so the glide can
          start at once (no rAF — it would never fire in a hidden tab) */
       setOpen(false);
-      if (target.classList.contains('ev-card')) {
-        const eventsRoot = document.getElementById('events');
-        if (eventsRoot) eventsRoot.scrollIntoView({ behavior: CFG.reducedMotion ? 'auto' : 'smooth', block: 'start' });
-        if (typeof window.__slideToEventCard === 'function') window.__slideToEventCard(target);
-      } else {
-        target.scrollIntoView({ behavior: CFG.reducedMotion ? 'auto' : 'smooth', block: 'start' });
-      }
+      target.scrollIntoView({ behavior: CFG.reducedMotion ? 'auto' : 'smooth', block: 'start' });
     });
   });
 }
