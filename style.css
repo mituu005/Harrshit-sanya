@@ -2004,6 +2004,13 @@ body.is-sealed .site-footer { display: none; }
   text-wrap: balance;
   color: rgba(255, 240, 222, 0.86);
 }
+.ev-addr--baarat {
+  max-width: 88cqw;
+}
+.ev-addr strong {
+  font-weight: 700;
+  color: #fff6ea;
+}
 .ev-map {
   display: inline-block;
   margin-top: 2.5cqw;
