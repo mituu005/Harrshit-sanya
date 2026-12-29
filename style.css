@@ -1994,12 +1994,12 @@ body.is-sealed .site-footer { display: none; }
   color: #fff6ea;
 }
 .ev-addr {
-  max-width: 78cqw;
+  max-width: 84cqw;
   margin-top: 1cqw;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 3.9cqw;
-  line-height: 1.3;
+  font-size: 3.6cqw;
+  line-height: 1.35;
   font-variant-numeric: lining-nums;
   text-wrap: balance;
   color: rgba(255, 240, 222, 0.86);
