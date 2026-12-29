@@ -306,7 +306,7 @@ sup {
   margin-top: 1.4cqw;
   font-family: var(--font-name);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--name-ink);
   line-height: 1.05;
 }
@@ -1251,7 +1251,7 @@ body.is-sealed .invite-screen { display: none; }
 .inv-name {
   font-family: var(--font-name);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 6.4cqi;
   line-height: 1.14;
   color: var(--name-ink);
@@ -2660,7 +2660,7 @@ body.is-sealed .wishes-screen { display: none; }
 .cp-couple__n {
   font-family: var(--font-name);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 7.8cqw;
   line-height: 1.25;
   color: var(--name-ink);
