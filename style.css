@@ -1687,7 +1687,22 @@ body.is-sealed .site-footer { display: none; }
   display: flex;
   flex-direction: column;
   min-height: auto;
-  background: rgb(var(--ev-deep));
+  background: linear-gradient(180deg, rgb(var(--ev-from)) 0%, rgb(var(--ev-deep)) 22%);
+}
+/* cinematic gradient dissolve from the previous function into this one */
+.ev-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: clamp(56px, 11svh, 112px);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(var(--ev-from)) 0%,
+    rgba(var(--ev-from), 0.72) 34%,
+    rgba(var(--ev-from), 0) 100%);
 }
 
 .ev-film {
@@ -1697,12 +1712,14 @@ body.is-sealed .site-footer { display: none; }
   width: 100%;
   aspect-ratio: 9 / 16;
   overflow: hidden;
+  will-change: opacity, transform;
 }
 .ev-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform-origin: 50% 42%;
+  will-change: transform;
 }
 .ev-fx {
   position: absolute;
@@ -2218,14 +2235,44 @@ body.is-sealed .site-footer { display: none; }
   padding-top: 2cqw;
   padding-bottom: calc(4cqw + env(safe-area-inset-bottom, 0px));
 }
-.ev-card .ev-bg { transition: transform 3200ms var(--ease-out); }
 .ev-card.is-in img.ev-bg {
-  transform: none;
-  animation: evBreathe 14s ease-in-out 3.2s infinite alternate;
+  animation: evSlowZoomIn 18s var(--ease-out) forwards;
 }
-@keyframes evBreathe {
+#ev-mehendi.is-in img.ev-bg {
+  transform-origin: 50% 38%;
+  animation: evZoomHaldi 18s var(--ease-out) forwards;
+}
+#ev-dandiya.is-in img.ev-bg {
+  transform-origin: 48% 44%;
+  animation: evZoomSangeet 17s var(--ease-out) forwards;
+}
+#ev-baarat.is-in img.ev-bg {
+  transform-origin: 52% 46%;
+  animation: evZoomBaarat 18s var(--ease-out) forwards;
+}
+#ev-phere.is-in img.ev-bg {
+  transform-origin: 50% 42%;
+  animation: evZoomReception 20s var(--ease-out) forwards;
+}
+@keyframes evSlowZoomIn {
   0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.035) translate3d(0, -0.5%, 0); }
+  100% { transform: scale(1.07) translate3d(0, -0.4%, 0); }
+}
+@keyframes evZoomHaldi {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.065) translate3d(0, -0.5%, 0); }
+}
+@keyframes evZoomSangeet {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.075) translate3d(-0.6%, -0.3%, 0); }
+}
+@keyframes evZoomBaarat {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.075) translate3d(0.5%, -0.5%, 0); }
+}
+@keyframes evZoomReception {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(0, -0.3%, 0); }
 }
 @keyframes evMapSheen {
   0%   { left: -45%; }
@@ -2234,60 +2281,60 @@ body.is-sealed .site-footer { display: none; }
 }
 @keyframes evFloatTitle {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-0.8cqw); }
+  50%      { transform: translateY(-0.7cqw); }
 }
 @keyframes evRuleSpark {
-  0%, 100% { opacity: 0.55; transform: scaleX(0.92); }
-  50%      { opacity: 1; transform: scaleX(1.06); }
-}
-@keyframes evHaldiGlow {
-  0%, 100% { text-shadow: 0 0 1px rgba(255, 250, 243, 0.95), 0 0 12px rgba(255, 212, 120, 0.55); }
-  50%      { text-shadow: 0 0 2px rgba(255, 250, 243, 1), 0 0 24px rgba(246, 185, 65, 0.9); }
-}
-@keyframes evNightGlow {
-  0%, 100% { text-shadow: 0 0 18px rgba(255, 214, 150, 0.4), 0 2px 10px rgba(10, 8, 30, 0.6); }
-  50%      { text-shadow: 0 0 30px rgba(255, 224, 170, 0.8), 0 2px 14px rgba(10, 8, 30, 0.75); }
+  0%, 100% { opacity: 0.6; transform: scaleX(0.94); }
+  50%      { opacity: 1; transform: scaleX(1.05); }
 }
 @keyframes evRoyalPulse {
-  0%, 100% { opacity: 0.75; transform: scale(0.98); }
+  0%, 100% { opacity: 0.78; transform: scale(0.985); }
   50%      { opacity: 1; transform: scale(1.03); }
 }
 
-.ev-card::after {
-  content: '';
-  position: absolute;
-  inset: 3.2cqw;
-  border: 1px solid rgba(231, 207, 156, 0.18);
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 1400ms var(--ease-soft);
-}
-.ev-card.is-lit::after {
-  opacity: 1;
-}
 .ev-card.is-lit .ev-top {
-  animation: evFloatTitle 6.5s ease-in-out infinite;
+  animation: evFloatTitle 6.8s ease-in-out infinite;
 }
 .ev-card.is-lit .ev-foot-rule {
   animation: evRuleSpark 3.8s ease-in-out infinite;
-}
-#ev-mehendi.is-lit .ev-name {
-  animation: evWrite 2000ms var(--ease-soft) 600ms forwards, evHaldiGlow 4.5s ease-in-out 2.6s infinite;
-}
-#ev-dandiya.is-lit .ev-name,
-#ev-phere.is-lit .ev-name {
-  animation: evWrite 2000ms var(--ease-soft) 600ms forwards, evNightGlow 4.2s ease-in-out 2.6s infinite;
 }
 #ev-baarat.is-lit .ev-foot::before {
   animation: evRoyalPulse 4.6s ease-in-out infinite;
 }
 
-/* ── the text animations ── */
+/* ── smooth function card fade-in & slide-up + text reveal ── */
 .ev-w { display: inline-block; white-space: nowrap; }
 .ev-c { display: inline-block; }
 
-.events.js-ev .ev-card .ev-bg { transform: scale(1.12); }
+.events.js-ev .ev-card .ev-film {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 1100ms var(--ease-soft),
+    transform 1350ms var(--ease-out);
+}
+.events.js-ev .ev-card .ev-top {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 950ms var(--ease-soft) 150ms,
+    transform 1150ms var(--ease-out) 150ms;
+}
+.events.js-ev .ev-card .ev-foot {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 950ms var(--ease-soft) 320ms,
+    transform 1150ms var(--ease-out) 320ms;
+}
+.events.js-ev .ev-card.is-in .ev-film,
+.events.js-ev .ev-card.is-in .ev-top,
+.events.js-ev .ev-card.is-in .ev-foot {
+  opacity: 1;
+  transform: none;
+}
+
+.events.js-ev .ev-card .ev-bg { transform: scale(1); }
 .events.js-ev .ev-card .ev-top::before { opacity: 0; }
 .events.js-ev .ev-name {
   -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
@@ -2309,12 +2356,11 @@ body.is-sealed .site-footer { display: none; }
 .events.js-ev .ev-map { opacity: 0; transform: translateY(12px); }
 .events.js-ev .ev-map { background-size: 0 1px; }
 
-.ev-card .ev-bg { transition: transform 3200ms var(--ease-out); }
-.ev-card.is-in .ev-bg { transform: none; }
-
 .ev-card.is-in .ev-top::before { animation: evFade 1200ms var(--ease-soft) 100ms forwards; }
 .ev-card.is-in .ev-kicker { animation: evTrackWide 1300ms var(--ease-out) 450ms forwards; }
-.ev-card.is-in .ev-name { animation: evWrite 2000ms var(--ease-soft) 600ms forwards; }
+.ev-card.is-in .ev-name { animation: evWrite 2000ms var(--ease-soft) 500ms forwards; }
+#ev-dandiya.is-in .ev-name { animation: evWrite 1750ms var(--ease-out) 450ms forwards; }
+#ev-phere.is-in .ev-name { animation: evWrite 2250ms var(--ease-soft) 550ms forwards; }
 .ev-card.is-in .ev-date .ev-c {
   animation: evChar 650ms var(--ease-out) calc(1500ms + var(--ci) * 32ms) forwards;
 }
@@ -3414,6 +3460,10 @@ body.is-sealed .nav-sealed-note { display: block; }
   .hero-screen.is-animated .hero-place { letter-spacing: 0.28em; text-indent: 0.28em; }
   .events.js-ev .ev-shade,
   .events.js-ev .ev-foot::before { transition: none; opacity: 1; transform: none; }
+  .events.js-ev .ev-card .ev-film,
+  .events.js-ev .ev-card .ev-top,
+  .events.js-ev .ev-card .ev-foot { transition: none; opacity: 1; transform: none; }
+  .ev-card.is-in img.ev-bg { animation: none !important; transform: none; }
   .events.js-ev .ev-map { background-size: 100% 1px; }
   .ev-map::after,
   .ev-card.is-lit .ev-top,
