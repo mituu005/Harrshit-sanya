@@ -40,7 +40,7 @@
   --paper: #f3eadd;
 
   --font-script: 'Great Vibes', 'Pinyon Script', cursive;
-  --font-name: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-name: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-date: 'Bodoni Moda', 'Didot', Georgia, serif;
   --font-caps: 'Cinzel', 'Times New Roman', serif;
   --font-body: 'Cormorant Garamond', Georgia, serif;
@@ -305,9 +305,8 @@ sup {
 .hero-names {
   margin-top: 1.4cqw;
   font-family: var(--font-name);
-  font-optical-sizing: auto;
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: 400;
   color: var(--name-ink);
   line-height: 1.05;
 }
@@ -319,7 +318,7 @@ sup {
     0 0 18px rgba(255, 250, 243, 0.95),
     0 0 6px rgba(255, 250, 243, 0.85);
 }
-.hn-line { font-size: 13cqw; line-height: 1.08; padding: 0 0.12em; }
+.hn-line { font-size: 12.4cqw; line-height: 1.1; padding: 0 0.12em; }
 /* Centred by INK, not by advance: Anastasia's capitals swing far out
    to the left while the words end on a short tail, so a box-centred
    name sits right of the axis (measured with canvas actualBoundingBox:
@@ -1251,11 +1250,10 @@ body.is-sealed .invite-screen { display: none; }
 
 .inv-name {
   font-family: var(--font-name);
-  font-optical-sizing: auto;
-  font-style: italic;
-  font-weight: 500;
-  font-size: 6.4cqi;
-  line-height: 1.14;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 6cqi;
+  line-height: 1.16;
   color: var(--name-ink);
   padding: 0 0.12em;
   white-space: nowrap;
@@ -2661,10 +2659,9 @@ body.is-sealed .wishes-screen { display: none; }
 }
 .cp-couple__n {
   font-family: var(--font-name);
-  font-optical-sizing: auto;
-  font-style: italic;
-  font-weight: 500;
-  font-size: 7.8cqw;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 7.4cqw;
   line-height: 1.25;
   color: var(--name-ink);
   text-shadow: 0 0 12px rgba(255, 250, 243, 0.95);
