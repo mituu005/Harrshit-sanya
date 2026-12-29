@@ -1105,31 +1105,53 @@ function initEvents() {
   };
   const pause = (v) => { try { v.pause(); } catch (_) {} };
 
-  /* Ambient canvas particle FX (petals, disco glitters & beams, fire embers) */
+  /* Ambient canvas particle FX (haldi marigold, sangeet disco & bokeh, baarat petals & sparklers, reception champagne bokeh) */
   const fxControllers = new Map();
   function setupFx(canvas) {
     const kind = canvas.dataset.fx;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
     let w = 0, h = 0, raf = 0, active = false, t0 = performance.now();
-    const count = kind === 'disco' ? 46 : 24;
+    const count = kind === 'disco' ? 52 : kind === 'reception' ? 42 : kind === 'petals' ? 32 : 28;
     const items = [];
 
     function seedItem(initial) {
       const wMax = w || 400;
       const hMax = h || 700;
       if (kind === 'disco') {
-        const isGlitter = Math.random() < 0.72;
+        const roll = Math.random();
+        const isBokeh = roll < 0.22;
+        const isGlitter = !isBokeh && roll < 0.78;
+        const bokehColors = [[255, 214, 130], [235, 135, 195], [140, 225, 195]];
         return {
           x: Math.random() * wMax,
-          y: initial ? Math.random() * hMax : -10,
-          vy: isGlitter ? 0.25 + Math.random() * 0.55 : 0.08 + Math.random() * 0.16,
-          vx: (Math.random() - 0.5) * 0.22,
-          r: isGlitter ? 1.2 + Math.random() * 2.2 : 1.6 + Math.random() * 2.4,
+          y: initial ? Math.random() * hMax : (isBokeh ? hMax + 24 : -10),
+          vy: isBokeh ? -(0.18 + Math.random() * 0.28) : (isGlitter ? 0.25 + Math.random() * 0.55 : 0.08 + Math.random() * 0.16),
+          vx: (Math.random() - 0.5) * 0.24,
+          r: isBokeh ? 7 + Math.random() * 11 : (isGlitter ? 1.2 + Math.random() * 2.2 : 1.8 + Math.random() * 2.6),
           phase: Math.random() * Math.PI * 2,
           speed: 0.04 + Math.random() * 0.06,
           gold: Math.random() < 0.68,
-          sparkle: !isGlitter
+          sparkle: !isGlitter && !isBokeh,
+          bokeh: isBokeh,
+          color: bokehColors[Math.floor(Math.random() * bokehColors.length)]
+        };
+      }
+      if (kind === 'reception') {
+        const roll = Math.random();
+        const isBokeh = roll < 0.34;
+        const isStar = !isBokeh && roll < 0.72;
+        return {
+          x: Math.random() * wMax,
+          y: initial ? Math.random() * hMax : (isStar ? Math.random() * hMax * 0.45 : hMax + 24),
+          vy: isStar ? 0 : -(0.22 + Math.random() * 0.42),
+          vx: isStar ? 0 : (Math.random() - 0.5) * 0.22,
+          r: isBokeh ? 8 + Math.random() * 16 : (isStar ? 1.4 + Math.random() * 2.2 : 1.4 + Math.random() * 1.8),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.025 + Math.random() * 0.045,
+          bokeh: isBokeh,
+          star: isStar,
+          warm: Math.random() < 0.7
         };
       }
       if (kind === 'fire') {
@@ -1145,19 +1167,21 @@ function initEvents() {
           star: isStar
         };
       }
+      const isSpark = kind === 'petals' ? Math.random() < 0.28 : Math.random() < 0.24;
       const palette = kind === 'petals'
         ? [[188, 38, 66], [220, 74, 98], [250, 238, 224], [218, 168, 78]]
         : [[242, 160, 34], [248, 196, 62], [234, 126, 28], [255, 240, 200]];
       return {
         x: Math.random() * wMax,
         y: initial ? Math.random() * hMax : -16 - Math.random() * 40,
-        vy: 0.42 + Math.random() * 0.65,
-        vx: (Math.random() - 0.5) * 0.35,
-        sway: 0.35 + Math.random() * 0.65,
+        vy: isSpark ? (0.28 + Math.random() * 0.45) : (0.42 + Math.random() * 0.65),
+        vx: (Math.random() - 0.5) * (kind === 'petals' ? 0.55 : 0.35),
+        sway: 0.35 + Math.random() * 0.75,
         phase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.03,
-        size: 3.5 + Math.random() * 4.5,
+        vr: (Math.random() - 0.5) * 0.035,
+        size: isSpark ? 2 + Math.random() * 2.4 : 3.5 + Math.random() * 4.5,
+        spark: isSpark,
         color: palette[Math.floor(Math.random() * palette.length)]
       };
     }
@@ -1190,7 +1214,7 @@ function initEvents() {
           ctx.translate(ox, oy);
           ctx.rotate(angle);
           const grad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
-          grad.addColorStop(0, 'rgba(255, 232, 175, 0.11)');
+          grad.addColorStop(0, 'rgba(255, 232, 175, 0.13)');
           grad.addColorStop(1, 'rgba(255, 232, 175, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -1209,24 +1233,70 @@ function initEvents() {
         p.phase += (p.speed || 0.03);
         if (kind === 'disco') {
           p.y += p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.15;
-          if (p.y > h + 12) items[i] = seedItem(false);
+          p.x += p.vx + Math.sin(p.phase) * 0.18;
+          if (p.bokeh ? p.y < -30 : p.y > h + 12) items[i] = seedItem(false);
           const tw = 0.3 + 0.7 * Math.abs(Math.sin(p.phase));
           ctx.save();
           ctx.translate(p.x, p.y);
-          ctx.fillStyle = p.gold
-            ? `rgba(255, 224, 140, ${(tw * 0.85).toFixed(2)})`
-            : `rgba(240, 244, 255, ${(tw * 0.8).toFixed(2)})`;
-          if (p.sparkle) {
-            const s = p.r * (1.2 + tw * 0.8);
+          if (p.bokeh) {
+            const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r);
+            g.addColorStop(0, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${(tw * 0.22).toFixed(2)})`);
+            g.addColorStop(1, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0)`);
+            ctx.fillStyle = g;
             ctx.beginPath();
-            ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
-            ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
-            ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
-            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = p.gold
+              ? `rgba(255, 224, 140, ${(tw * 0.85).toFixed(2)})`
+              : `rgba(240, 244, 255, ${(tw * 0.8).toFixed(2)})`;
+            if (p.sparkle) {
+              const s = p.r * (1.2 + tw * 0.8);
+              ctx.beginPath();
+              ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
+              ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
+              ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
+              ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        } else if (kind === 'reception') {
+          if (!p.star) {
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.phase) * 0.2;
+            if (p.y < -30) items[i] = seedItem(false);
+          }
+          const tw = 0.25 + 0.75 * Math.abs(Math.sin(p.phase));
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          if (p.bokeh) {
+            const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r);
+            const c = p.warm ? '255, 218, 150' : '255, 242, 220';
+            g.addColorStop(0, `rgba(${c}, ${(tw * 0.24).toFixed(2)})`);
+            g.addColorStop(0.6, `rgba(${c}, ${(tw * 0.08).toFixed(2)})`);
+            g.addColorStop(1, `rgba(${c}, 0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.star) {
+            const s = p.r * (0.9 + tw * 0.9);
+            ctx.fillStyle = `rgba(255, 242, 210, ${(tw * 0.85).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.moveTo(0, -s); ctx.lineTo(s * 0.22, -s * 0.22);
+            ctx.lineTo(s, 0); ctx.lineTo(s * 0.22, s * 0.22);
+            ctx.lineTo(0, s); ctx.lineTo(-s * 0.22, s * 0.22);
+            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.22, -s * 0.22);
             ctx.closePath();
             ctx.fill();
           } else {
+            ctx.fillStyle = `rgba(255, 226, 162, ${(tw * 0.78).toFixed(2)})`;
             ctx.beginPath();
             ctx.arc(0, 0, p.r, 0, Math.PI * 2);
             ctx.fill();
@@ -1257,10 +1327,23 @@ function initEvents() {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0.72)`;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
-          ctx.fill();
+          if (p.spark) {
+            const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.phase * 1.4));
+            const s = p.size * (1 + tw * 0.45);
+            ctx.fillStyle = `rgba(255, 232, 168, ${(tw * 0.85).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
+            ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
+            ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
+            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0.72)`;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         }
       }
