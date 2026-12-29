@@ -40,7 +40,7 @@
   --paper: #f3eadd;
 
   --font-script: 'Great Vibes', 'Pinyon Script', cursive;
-  --font-name: 'Anastasia Script', 'Great Vibes', cursive;
+  --font-name: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --font-date: 'Bodoni Moda', 'Didot', Georgia, serif;
   --font-caps: 'Cinzel', 'Times New Roman', serif;
   --font-body: 'Cormorant Garamond', Georgia, serif;
@@ -305,8 +305,10 @@ sup {
 .hero-names {
   margin-top: 1.4cqw;
   font-family: var(--font-name);
+  font-style: italic;
+  font-weight: 600;
   color: var(--name-ink);
-  line-height: 0.95;
+  line-height: 1.05;
 }
 .hn-line,
 .hn-amp {
@@ -316,7 +318,7 @@ sup {
     0 0 18px rgba(255, 250, 243, 0.95),
     0 0 6px rgba(255, 250, 243, 0.85);
 }
-.hn-line { font-size: 15.4cqw; line-height: 1.0; padding: 0 0.2em; }
+.hn-line { font-size: 13cqw; line-height: 1.08; padding: 0 0.12em; }
 /* Centred by INK, not by advance: Anastasia's capitals swing far out
    to the left while the words end on a short tail, so a box-centred
    name sits right of the axis (measured with canvas actualBoundingBox:
@@ -1248,8 +1250,10 @@ body.is-sealed .invite-screen { display: none; }
 
 .inv-name {
   font-family: var(--font-name);
-  font-size: 8.6cqi;
-  line-height: 1.06;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 6.4cqi;
+  line-height: 1.14;
   color: var(--name-ink);
   padding: 0 0.12em;
   white-space: nowrap;
@@ -2655,7 +2659,9 @@ body.is-sealed .wishes-screen { display: none; }
 }
 .cp-couple__n {
   font-family: var(--font-name);
-  font-size: 9.4cqw;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 7.8cqw;
   line-height: 1.25;
   color: var(--name-ink);
   text-shadow: 0 0 12px rgba(255, 250, 243, 0.95);
@@ -2664,9 +2670,8 @@ body.is-sealed .wishes-screen { display: none; }
   font-family: var(--font-body);
   font-style: italic;
   font-weight: 500;
-  font-size: 5.8cqw;
-  /* Anastasia's final swash runs right of its box — held off it */
-  margin: 0 0.6cqw 0 2.4cqw;
+  font-size: 5.4cqw;
+  margin: 0 1.4cqw;
   color: var(--gold-deep);
 }
 .cp-sign-date {
