@@ -1485,19 +1485,19 @@ function initEvents() {
     const ioRoot = track || null;
     const lighter = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.45) e.target.classList.add('is-lit');
-        else if (!e.isIntersecting || e.intersectionRatio < 0.2) e.target.classList.remove('is-lit');
+        if (e.isIntersecting && e.intersectionRatio >= 0.25) e.target.classList.add('is-lit');
+        else if (!e.isIntersecting || e.intersectionRatio < 0.1) e.target.classList.remove('is-lit');
       });
-    }, { root: ioRoot, threshold: [0, 0.2, 0.45] });
+    }, { root: ioRoot, threshold: [0, 0.1, 0.25] });
     stages.forEach((s) => lighter.observe(s));
 
     const revealer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting || e.intersectionRatio < 0.35) return;
+        if (!e.isIntersecting || e.intersectionRatio < 0.15) return;
         e.target.classList.add('is-in');
         revealer.unobserve(e.target);
       });
-    }, { root: ioRoot, threshold: [0.35] });
+    }, { root: ioRoot, threshold: [0.15] });
     stages.forEach((s) => revealer.observe(s));
 
     /* reveal the active card as soon as #events enters the vertical viewport */

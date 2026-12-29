@@ -1383,7 +1383,7 @@ body.is-sealed .invite-screen { display: none; }
 
 .ev-slide-btn {
   position: absolute;
-  top: 50%;
+  top: min(48svh, 88cqw);
   transform: translateY(-50%);
   z-index: 6;
   width: 9.5cqw;
@@ -1796,9 +1796,8 @@ body.is-sealed .site-footer { display: none; }
   flex-direction: column;
   flex: 0 0 100%;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
+  height: auto;
+  min-height: 100svh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   background: linear-gradient(180deg, rgb(var(--ev-from)) 0%, rgb(var(--ev-deep)) 22%);
@@ -1822,9 +1821,9 @@ body.is-sealed .site-footer { display: none; }
 .ev-film {
   position: relative;
   z-index: 0;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 0 0 auto;
   width: 100%;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   will-change: opacity, transform;
 }
@@ -1832,7 +1831,7 @@ body.is-sealed .site-footer { display: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 26%;
+  object-position: center center;
   transform-origin: 50% 42%;
   will-change: transform;
 }
@@ -1851,17 +1850,30 @@ body.is-sealed .site-footer { display: none; }
   left: 0;
   right: 0;
   bottom: -2px;
-  height: calc(22% + 2px);
+  height: calc(8% + 2px);
   pointer-events: none;
   background:
     linear-gradient(180deg,
       rgba(var(--ev-deep), 0) 0%,
-      rgba(var(--ev-deep), 0.58) 60%,
+      rgba(var(--ev-deep), 0.5) 60%,
       rgb(var(--ev-deep)) 100%);
 }
 
 .ev-shade {
-  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(175cqw * 0.85);
+  height: calc(175cqw * 0.15 + 4px);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  background:
+    linear-gradient(180deg,
+      rgba(var(--ev-mid), 0) 0%,
+      rgba(var(--ev-mid), 0.2) 30%,
+      rgba(var(--ev-deep), 0.65) 65%,
+      rgb(var(--ev-deep)) calc(100% - 2px));
 }
 .events.js-ev .ev-shade {
   opacity: 0;
@@ -1974,15 +1986,15 @@ body.is-sealed .site-footer { display: none; }
     0 0 14px rgba(255, 250, 243, 0.9);
 }
 
-.ev-card--open .ev-top { top: clamp(22px, calc(100svh * var(--ev-top-at, 0.08)), 92px); }
+.ev-card--open .ev-top { top: calc(175cqw * var(--ev-top-at, 0.14)); }
 #ev-chowki { --ev-top-at: 0.045; }
 #ev-dandiya,
-#ev-sagan  { --ev-top-at: 0.035; }
+#ev-sagan  { --ev-top-at: 0.025; }
 #ev-mehendi,
-#ev-haldi  { --ev-top-at: 0.085; }
-#ev-baarat { --ev-top-at: 0.045; }
+#ev-haldi  { --ev-top-at: 0.13; }
+#ev-baarat { --ev-top-at: 0.04; }
 #ev-wedding { --ev-top-at: 0.034; }
-#ev-phere  { --ev-top-at: 0.065; }
+#ev-phere  { --ev-top-at: 0.045; }
 .ev-card--open .ev-name { font-size: 13.4cqw; line-height: 1; }
 .ev-card--open .ev-date { margin-top: 1.4cqw; font-size: 5cqw; }
 .ev-card--open .ev-top::before { top: -10cqw; bottom: -10cqw; }
@@ -2113,18 +2125,18 @@ body.is-sealed .site-footer { display: none; }
   color: #fff6ea;
 }
 .ev-addr {
-  max-width: 84cqw;
+  max-width: 76cqw;
   margin-top: 1cqw;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 3.6cqw;
+  font-size: 3.5cqw;
   line-height: 1.38;
   font-variant-numeric: lining-nums;
   text-wrap: balance;
   color: rgba(255, 240, 222, 0.8);
 }
 .ev-addr--baarat {
-  max-width: 88cqw;
+  max-width: 78cqw;
 }
 .ev-addr strong {
   font-weight: 700;
@@ -2204,11 +2216,18 @@ body.is-sealed .site-footer { display: none; }
 }
 #ev-mehendi .ev-film,
 #ev-haldi .ev-film {
-  flex: 1 1 auto;
+  aspect-ratio: 9 / 16;
 }
 #ev-mehendi .ev-shade,
 #ev-haldi .ev-shade {
-  display: none;
+  top: calc(175cqw * 0.84);
+  height: calc(175cqw * 0.16 + 4px);
+  background:
+    linear-gradient(180deg,
+      rgba(232, 162, 57, 0) 0%,
+      rgba(246, 205, 137, 0.4) 40%,
+      rgba(240, 190, 96, 0.85) 80%,
+      rgb(240, 190, 96) 100%);
 }
 #ev-mehendi .ev-film::after,
 #ev-haldi .ev-film::after {
@@ -2218,7 +2237,7 @@ body.is-sealed .site-footer { display: none; }
 #ev-haldi .ev-foot {
   margin-top: -3cqw;
   padding-top: 2cqw;
-  padding-bottom: calc(13cqw + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(14cqw + env(safe-area-inset-bottom, 0px));
   color: var(--wine);
 }
 #ev-mehendi .ev-foot::before,
@@ -2258,12 +2277,19 @@ body.is-sealed .site-footer { display: none; }
 #ev-dandiya .ev-film,
 #ev-dandia .ev-film,
 #ev-sagan .ev-film {
-  flex: 1 1 auto;
+  aspect-ratio: 9 / 16;
 }
 #ev-dandiya .ev-shade,
 #ev-dandia .ev-shade,
 #ev-sagan .ev-shade {
-  display: none;
+  top: calc(175cqw * 0.84);
+  height: calc(175cqw * 0.16 + 4px);
+  background:
+    linear-gradient(180deg,
+      rgba(38, 24, 65, 0) 0%,
+      rgba(27, 17, 46, 0.45) 40%,
+      rgba(16, 9, 29, 0.85) 80%,
+      rgb(16, 9, 29) 100%);
 }
 #ev-dandiya .ev-film::after,
 #ev-dandia .ev-film::after,
@@ -2275,7 +2301,7 @@ body.is-sealed .site-footer { display: none; }
 #ev-sagan .ev-foot {
   margin-top: -2cqw;
   padding-top: 2cqw;
-  padding-bottom: calc(13cqw + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(14cqw + env(safe-area-inset-bottom, 0px));
 }
 
 /* Cards 4-5: Baarat & Wedding Ceremony — warm ivory sky into deep royal crimson dusk */
@@ -2289,13 +2315,29 @@ body.is-sealed .site-footer { display: none; }
   background: linear-gradient(180deg, #09122c 0%, #151d3d 50%, #0d142d 100%);
 }
 #ev-baarat .ev-shade,
-#ev-wedding .ev-shade,
-#ev-phere .ev-shade {
-  display: none;
+#ev-wedding .ev-shade {
+  top: calc(175cqw * 0.84);
+  height: calc(175cqw * 0.16 + 4px);
+  background:
+    linear-gradient(180deg,
+      rgba(108, 25, 48, 0) 0%,
+      rgba(82, 18, 34, 0.45) 45%,
+      rgba(74, 15, 31, 0.88) 80%,
+      rgb(var(--ev-deep)) 100%);
 }
 #ev-baarat .ev-film::after,
 #ev-wedding .ev-film::after {
   background: linear-gradient(180deg, rgba(var(--ev-deep), 0) 0%, rgba(var(--ev-deep), 0.6) 60%, rgb(var(--ev-deep)) 100%);
+}
+#ev-phere .ev-shade {
+  top: calc(175cqw * 0.84);
+  height: calc(175cqw * 0.16 + 4px);
+  background:
+    linear-gradient(180deg,
+      rgba(66, 80, 136, 0) 0%,
+      rgba(21, 29, 61, 0.4) 40%,
+      rgba(13, 20, 45, 0.85) 80%,
+      rgb(13, 20, 45) 100%);
 }
 #ev-phere .ev-film::after {
   background: linear-gradient(180deg, rgba(13, 20, 45, 0) 0%, rgba(13, 20, 45, 0.6) 60%, rgb(13, 20, 45) 100%);
@@ -2305,7 +2347,7 @@ body.is-sealed .site-footer { display: none; }
 #ev-phere .ev-foot {
   margin-top: -3cqw;
   padding-top: 2cqw;
-  padding-bottom: calc(13cqw + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(14cqw + env(safe-area-inset-bottom, 0px));
 }
 .ev-card.is-in img.ev-bg {
   animation: evSlowZoomIn 18s var(--ease-out) forwards;
