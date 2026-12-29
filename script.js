@@ -1078,12 +1078,111 @@ function initEvents() {
   const root = document.getElementById('events');
   if (!root) return;
 
+  const track = document.getElementById('evTrack');
+  const prevBtn = document.getElementById('evPrev');
+  const nextBtn = document.getElementById('evNext');
+  const dotsWrap = document.getElementById('evDots');
+  const countEl = document.getElementById('evCount');
+  const swipeHint = document.getElementById('evSwipeHint');
+
   const lines = root.querySelectorAll('[data-split="chars"]');
   for (let i = 0; i < lines.length; i++) splitChars(lines[i]);
 
   const stages = Array.prototype.slice.call(root.querySelectorAll('.ev-card'));
   const films = Array.prototype.slice.call(root.querySelectorAll('video.ev-bg[data-src]'));
   const fxCanvases = Array.prototype.slice.call(root.querySelectorAll('canvas.ev-fx[data-fx]'));
+
+  let activeIdx = 0;
+  const dots = [];
+
+  const updatePager = (idx) => {
+    activeIdx = Math.max(0, Math.min(stages.length - 1, idx));
+    if (prevBtn) prevBtn.hidden = activeIdx === 0;
+    if (nextBtn) nextBtn.hidden = activeIdx === stages.length - 1;
+    if (countEl) countEl.textContent = String(activeIdx + 1).padStart(2, '0') + ' / ' + String(stages.length).padStart(2, '0');
+    if (swipeHint && activeIdx > 0) swipeHint.classList.add('is-hidden');
+    dots.forEach((d, i) => {
+      const on = i === activeIdx;
+      d.classList.toggle('is-active', on);
+      d.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  };
+
+  const slideToIndex = (idx, instant) => {
+    if (!track || !stages.length) return;
+    const clamped = Math.max(0, Math.min(stages.length - 1, idx));
+    const left = clamped * track.clientWidth;
+    track.scrollTo({ left, behavior: (instant || CFG.reducedMotion) ? 'auto' : 'smooth' });
+    updatePager(clamped);
+  };
+
+  window.__slideToEventCard = (el, instant) => {
+    const idx = stages.indexOf(el);
+    if (idx !== -1) slideToIndex(idx, instant);
+  };
+
+  if (dotsWrap && stages.length) {
+    dotsWrap.replaceChildren();
+    stages.forEach((s, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'ev-dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', s.getAttribute('aria-label') || `Function ${i + 1}`);
+      dot.addEventListener('click', () => slideToIndex(i));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => slideToIndex(activeIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => slideToIndex(activeIdx + 1));
+
+  if (track) {
+    let scrollTimer = 0;
+    track.addEventListener('scroll', () => {
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const w = track.clientWidth || 1;
+        updatePager(Math.round(track.scrollLeft / w));
+      }, 60);
+    }, { passive: true });
+
+    /* mouse drag-to-slide support for desktop */
+    let dragDown = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target.closest('a, button')) return;
+      dragDown = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!dragDown) return;
+      dragDown = false;
+      track.classList.remove('is-dragging');
+      const w = track.clientWidth || 1;
+      const target = moved ? Math.round(track.scrollLeft / w) : activeIdx;
+      slideToIndex(target);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const r = root.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 80) return;
+      e.preventDefault();
+      slideToIndex(activeIdx + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+  }
+
+  updatePager(0);
 
   films.forEach((v) => {
     v.muted = true;
@@ -1383,22 +1482,31 @@ function initEvents() {
   if (CFG.reducedMotion) {
     stages.forEach((s) => s.classList.add('is-in', 'is-lit'));
   } else {
+    const ioRoot = track || null;
     const lighter = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.3) e.target.classList.add('is-lit');
-        else if (!e.isIntersecting) e.target.classList.remove('is-lit');
+        if (e.isIntersecting && e.intersectionRatio >= 0.45) e.target.classList.add('is-lit');
+        else if (!e.isIntersecting || e.intersectionRatio < 0.2) e.target.classList.remove('is-lit');
       });
-    }, { threshold: [0, 0.3] });
+    }, { root: ioRoot, threshold: [0, 0.2, 0.45] });
     stages.forEach((s) => lighter.observe(s));
 
     const revealer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
+        if (!e.isIntersecting || e.intersectionRatio < 0.35) return;
         e.target.classList.add('is-in');
         revealer.unobserve(e.target);
       });
-    }, { threshold: 0.08 });
+    }, { root: ioRoot, threshold: [0.35] });
     stages.forEach((s) => revealer.observe(s));
+
+    /* reveal the active card as soon as #events enters the vertical viewport */
+    const sectionReveal = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      const cur = stages[activeIdx];
+      if (cur) cur.classList.add('is-in', 'is-lit');
+    }, { threshold: 0.15 });
+    sectionReveal.observe(root);
   }
 
   const loader = new IntersectionObserver((entries) => {
@@ -1425,10 +1533,11 @@ function initEvents() {
       if (e.isIntersecting) ctrl.start();
       else ctrl.stop();
     });
-  }, { threshold: 0 });
+  }, { root: track || null, threshold: 0.1 });
   fxCanvases.forEach((c) => fxObserver.observe(c));
 
   window.addEventListener('resize', () => {
+    if (track) track.scrollTo({ left: activeIdx * (track.clientWidth || 0), behavior: 'auto' });
     fxControllers.forEach((ctrl) => ctrl.resize());
   });
 
@@ -1797,7 +1906,13 @@ function initNav() {
       /* the scroll lock lifts synchronously in setOpen, so the glide can
          start at once (no rAF — it would never fire in a hidden tab) */
       setOpen(false);
-      target.scrollIntoView({ behavior: CFG.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      if (target.classList.contains('ev-card')) {
+        const eventsRoot = document.getElementById('events');
+        if (eventsRoot) eventsRoot.scrollIntoView({ behavior: CFG.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        if (typeof window.__slideToEventCard === 'function') window.__slideToEventCard(target);
+      } else {
+        target.scrollIntoView({ behavior: CFG.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
     });
   });
 }
